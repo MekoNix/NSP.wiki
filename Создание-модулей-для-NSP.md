@@ -9,7 +9,11 @@
 Ниже представлен шаблон модуля для NSP, который можно использовать как основу для создания собственных модулей.
 
 ```
-def get_text(host, pas, login, port):
+from Server.app.ms.profiler import *
+def get_text(host, pas, login, port,who_req):
+    p = profiler(find_path(f"{who_req}", ndir=1))
+    #p.plus_value(key="red",amount=1) #Добавить к колчиеству критичную уязвисмость всего есть 3 варианта "red" "yellow" "green" 
+
     # Host переменная содержит ip адрес цели
     # pas переменная содержит пароль цели
     # login переменная содержит логин цели
